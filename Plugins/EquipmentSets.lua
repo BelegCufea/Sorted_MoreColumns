@@ -22,7 +22,14 @@ private.OnUpdate = function(data)
                     local location = equipLocations[locationIndex]
                     if location ~= nil then
                         -- TODO: Keep an eye out for a new way to do this in the API
-                        local isPlayer, isBank, isBags, isVoidStorage, equipSlot, equipBag, equipTab, equipVoidSlot = EquipmentManager_UnpackLocation(location)
+                        local isPlayer, isBank, isBags, equipSlot, equipBag
+                        if EquipmentManager_GetLocationData then -- WoW 12.0 removed EquipmentManager_UnpackLocation
+                            local ld = EquipmentManager_GetLocationData(location) or {}
+                            isPlayer, isBank, isBags, equipSlot, equipBag = ld.isPlayer, ld.isBank, ld.isBags, ld.slot, ld.bag
+                        else
+                            local _
+                            isPlayer, isBank, isBags, _, equipSlot, equipBag = EquipmentManager_UnpackLocation(location)
+                        end
                         equipSlot = tonumber(equipSlot)
                         equipBag = tonumber(equipBag)
 
