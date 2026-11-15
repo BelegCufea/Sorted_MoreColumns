@@ -1,7 +1,7 @@
 ## Interface: 120105, 16001
 ## Title: |A:::|a|TZ|t  - More Columns Plugin
 ## Notes: Adds more columns to Sorted Bags
-## Version: 1.0.5
+## Version: 1.1.0
 ## Author: Cufea
 ## SavedVariables: Sorted_MoreColumnsDB
 ## Dependencies: Sorted
@@ -21,4 +21,5 @@ Plugins\EquipmentSets.lua
 Plugins\All.lua
 Plugins\Total.lua
 Plugins\TSM.lua
+Plugins\TSMVendor.lua
 Plugins\Upgrade.lua

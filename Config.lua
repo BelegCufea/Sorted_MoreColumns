@@ -32,6 +32,43 @@ local options = {
 			end,
 			set = function(info, value)
 				Addon.db.profile.TSM.priceSource = value
+				Addon.RefreshColumns(Addon.TSM.columnKey, Addon.TSMVendor.columnKey)
+			end,
+		},
+		TSMVendorBlue = {
+			type = "range",
+			order = 25,
+			name = "Auction vs Vendor: blue up to",
+			desc = "Items whose TSM price is between 1x and this multiple of the vendor price are shown blue (barely above vendor). Below 1x is red (vendor it).",
+			width = "full",
+			min = 1,
+			max = 20,
+			softMax = 5,
+			step = 0.1,
+			get = function(info)
+				return Addon.db.profile.TSMVendor.blueMax
+			end,
+			set = function(info, value)
+				Addon.db.profile.TSMVendor.blueMax = value
+				Addon.RefreshColumns(Addon.TSMVendor.columnKey)
+			end,
+		},
+		TSMVendorYellow = {
+			type = "range",
+			order = 26,
+			name = "Auction vs Vendor: yellow up to",
+			desc = "Items between the blue threshold and this multiple of the vendor price are shown yellow (marginal). At or above it they are green (auction it).",
+			width = "full",
+			min = 1,
+			max = 20,
+			softMax = 5,
+			step = 0.1,
+			get = function(info)
+				return Addon.db.profile.TSMVendor.yellowMax
+			end,
+			set = function(info, value)
+				Addon.db.profile.TSMVendor.yellowMax = value
+				Addon.RefreshColumns(Addon.TSMVendor.columnKey)
 			end,
 		},
 		UpgradeLevelNumChars = {

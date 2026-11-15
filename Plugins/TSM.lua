@@ -107,7 +107,7 @@ local Sort = function(asc, data1, data2)
 end
 
 local PreSort = function(itemData)
-    if Sorted.IsPlayingCharacterSelected() and not itemData.isGuild then
+    if itemData and Sorted.IsPlayingCharacterSelected() and not itemData.isGuild then
         if itemData.link then
             local PriceSource = Addon.db.profile.TSM.priceSource
             itemData.mc_tsm = nil
@@ -125,4 +125,6 @@ end
 
 Sorted:AddItemColumn(Sorted_Column, Sorted_Name, 48, CreateElement, UpdateElement)
 Sorted:AddSortMethod(Sorted_Column, Sorted_Sort, Sort, false)
-Sorted:AddDataToItem(nil, PreSort)
+Sorted:AddDataToItem(Sorted_Column, PreSort)
+
+TSM.columnKey = Sorted_Column

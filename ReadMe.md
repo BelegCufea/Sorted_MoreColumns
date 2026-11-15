@@ -8,12 +8,14 @@ Add more columns to [Sorted.](https://www.curseforge.com/wow/addons/sorted) addo
 * Total number of items of every character - in bags, bank or equipped
 * Equipment Sets - show icon/name of equipment set item belongs to
 * TradeSkillMaster - shows auction prices from [TradeSkillMaster](https://www.curseforge.com/wow/addons/tradeskill-master)
+* Auction vs Vendor - TSM price as a multiple of the vendor price (e.g. 3.8, capped at >99): red = vendor it, blue = barely above vendor, yellow = marginal, green = auction it, "AH" = no vendor value
 * Upgrade level - shows upgrade level of equipment
 
 ## Configuration
 
 Locate the 'Sorted - More Columns Plugin' section within the Options -> Addon section
 * Choose price source for TSM
+* Set the Auction vs Vendor blue and yellow thresholds (defaults 1.5 and 2.5)
 * Toggle icon/text for Equipment Sets
 
 ## Issues
