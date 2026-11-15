@@ -10,7 +10,7 @@ local private = {}
 
 private.OnUpate = function(data)
     if data.link then
-        data.mc_allCount = _G.GetItemCount(data.itemID, true, nil, true)
+        data.mc_allCount = C_Item.GetItemCount(data.itemID, true, nil, true)
     else
         data.mc_allCount = nil
     end

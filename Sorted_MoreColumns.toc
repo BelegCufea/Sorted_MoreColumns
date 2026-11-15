@@ -1,4 +1,4 @@
-## Interface: 110002
+## Interface: 120105, 16001
 ## Title: |A:::|a|TZ|t  - More Columns Plugin
 ## Notes: Adds more columns to Sorted Bags
 ## Version: 1.0.5
