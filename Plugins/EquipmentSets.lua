@@ -14,7 +14,7 @@ private.OnUpdate = function(data)
         for setIndex=1, C_EquipmentSet.GetNumEquipmentSets() do
             local equipmentSetIDs = C_EquipmentSet.GetEquipmentSetIDs()
             local equipmentSetID = equipmentSetIDs[setIndex]
-            local name, icon, setID, isEquipped, numItems, numEquipped, numInventory, numMissing, numIgnored = C_EquipmentSet.GetEquipmentSetInfo(equipmentSetID)
+            local name, icon = C_EquipmentSet.GetEquipmentSetInfo(equipmentSetID)
 
             local equipLocations = C_EquipmentSet.GetItemLocations(equipmentSetID)
             if equipLocations then
@@ -22,13 +22,13 @@ private.OnUpdate = function(data)
                     local location = equipLocations[locationIndex]
                     if location ~= nil then
                         -- TODO: Keep an eye out for a new way to do this in the API
-                        local isPlayer, isBank, isBags, equipSlot, equipBag
+                        local isBank, isBags, equipSlot, equipBag
                         if EquipmentManager_GetLocationData then -- WoW 12.0 removed EquipmentManager_UnpackLocation
                             local ld = EquipmentManager_GetLocationData(location) or {}
-                            isPlayer, isBank, isBags, equipSlot, equipBag = ld.isPlayer, ld.isBank, ld.isBags, ld.slot, ld.bag
+                            isBank, isBags, equipSlot, equipBag = ld.isBank, ld.isBags, ld.slot, ld.bag
                         else
                             local _
-                            isPlayer, isBank, isBags, _, equipSlot, equipBag = EquipmentManager_UnpackLocation(location)
+                            _, isBank, isBags, _, equipSlot, equipBag = EquipmentManager_UnpackLocation(location)
                         end
                         equipSlot = tonumber(equipSlot)
                         equipBag = tonumber(equipBag)
