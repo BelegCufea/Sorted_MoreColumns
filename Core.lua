@@ -6,6 +6,7 @@ local AddonDB_Defaults = {
     EquipmentSets = { showText = false, },
     TSM = { priceSource = "DBMarket", },
     TSMVendor = { blueMax = 1.5, yellowMax = 2.5, },
+    TSMProfit = { cut = 5, ahxColors = true, },
     UpgradeLevel = { numChars = 1, }
   },
 }

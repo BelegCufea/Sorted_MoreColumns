@@ -9,6 +9,7 @@ Add more columns to [Sorted.](https://www.curseforge.com/wow/addons/sorted) addo
 * Equipment Sets - show icon/name of equipment set item belongs to
 * TradeSkillMaster - shows auction prices from [TradeSkillMaster](https://www.curseforge.com/wow/addons/tradeskill-master)
 * Auction vs Vendor - TSM price as a multiple of the vendor price (e.g. 3.8, capped at >99): red = vendor it, blue = barely above vendor, yellow = marginal, green = auction it, "AH" = no vendor value
+* Auction Profit - how much more you get for the stack on the AH than from a vendor: (TSM price - AH cut - vendor price) x stack size; red (negative) = vendor it; a profit is colored like Auction vs Vendor by default, or plain green
 * Upgrade level - shows upgrade level of equipment
 
 ## Configuration
@@ -16,6 +17,7 @@ Add more columns to [Sorted.](https://www.curseforge.com/wow/addons/sorted) addo
 Locate the 'Sorted - More Columns Plugin' section within the Options -> Addon section
 * Choose price source for TSM
 * Set the Auction vs Vendor blue and yellow thresholds (defaults 1.5 and 2.5)
+* Set the AH cut used by Auction Profit (default 5%) and whether it uses the Auction vs Vendor colors (default on)
 * Toggle icon/text for Equipment Sets
 
 ## Issues

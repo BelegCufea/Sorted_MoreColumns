@@ -124,4 +124,8 @@ Sorted:AddItemColumn(Sorted_Column, Sorted_Name, 48, CreateElement, UpdateElemen
 Sorted:AddSortMethod(Sorted_Column, Sorted_Sort, Sort, false)
 Sorted:AddDataToItem(Sorted_Column, PreSort)
 
-Addon.TSMVendor = { columnKey = Sorted_Column }
+Addon.TSMVendor = {
+    columnKey = Sorted_Column,
+    -- ratio = TSM price / vendor price (math.huge when the item has no vendor value)
+    GetColor = private.GetColor,
+}

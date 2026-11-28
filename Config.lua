@@ -32,7 +32,7 @@ local options = {
 			end,
 			set = function(info, value)
 				Addon.db.profile.TSM.priceSource = value
-				Addon.RefreshColumns(Addon.TSM.columnKey, Addon.TSMVendor.columnKey)
+				Addon.RefreshColumns(Addon.TSM.columnKey, Addon.TSMVendor.columnKey, Addon.TSMProfit.columnKey)
 			end,
 		},
 		TSMVendorBlue = {
@@ -50,7 +50,7 @@ local options = {
 			end,
 			set = function(info, value)
 				Addon.db.profile.TSMVendor.blueMax = value
-				Addon.RefreshColumns(Addon.TSMVendor.columnKey)
+				Addon.RefreshColumns(Addon.TSMVendor.columnKey, Addon.TSMProfit.columnKey)
 			end,
 		},
 		TSMVendorYellow = {
@@ -68,7 +68,39 @@ local options = {
 			end,
 			set = function(info, value)
 				Addon.db.profile.TSMVendor.yellowMax = value
-				Addon.RefreshColumns(Addon.TSMVendor.columnKey)
+				Addon.RefreshColumns(Addon.TSMVendor.columnKey, Addon.TSMProfit.columnKey)
+			end,
+		},
+		TSMProfitCut = {
+			type = "range",
+			order = 27,
+			name = "Auction Profit: AH cut %",
+			desc = "Share of the sale price the auction house keeps (5% in retail). Auction Profit = (TSM price minus this cut, minus vendor price) x stack size.",
+			width = "full",
+			min = 0,
+			max = 50,
+			softMax = 20,
+			step = 0.5,
+			get = function(info)
+				return Addon.db.profile.TSMProfit.cut
+			end,
+			set = function(info, value)
+				Addon.db.profile.TSMProfit.cut = value
+				Addon.RefreshColumns(Addon.TSMProfit.columnKey)
+			end,
+		},
+		TSMProfitAHxColors = {
+			type = "toggle",
+			order = 28,
+			name = "Auction Profit: use Auction vs Vendor colors",
+			desc = "Color a positive Auction Profit like the Auction vs Vendor column (blue / yellow / green by the thresholds above). When off, profit is green. A loss is always red.",
+			width = "full",
+			get = function(info)
+				return Addon.db.profile.TSMProfit.ahxColors
+			end,
+			set = function(info, value)
+				Addon.db.profile.TSMProfit.ahxColors = value
+				Addon.RefreshColumns(Addon.TSMProfit.columnKey)
 			end,
 		},
 		UpgradeLevelNumChars = {
