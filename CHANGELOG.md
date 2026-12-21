@@ -1,10 +1,11 @@
-# Unreleased
+# v1.2.1 (21.12.2026)
 
 ## Fix
 - Auction, Auction vs Vendor and Auction Profit columns stay blank for soulbound and warbound items, which can't be sold on the auction house
 
 ## Misc
 - Updated Ace3 library
+- Bumped TOC (12.1.7, 1.60.1)
 
 # v1.2.0 (28.11.2026)
 
