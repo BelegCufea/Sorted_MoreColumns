@@ -3,6 +3,9 @@
 ## Fix
 - Auction, Auction vs Vendor and Auction Profit columns stay blank for soulbound and warbound items, which can't be sold on the auction house
 
+## Misc
+- Updated Ace3 library
+
 # v1.2.0 (28.11.2026)
 
 ## New
