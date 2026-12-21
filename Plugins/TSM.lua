@@ -70,7 +70,7 @@ local CreateElement = function(f)
     f.valueString:SetJustifyH("RIGHT")
 end
 local UpdateElement = function(f, data)
-    if data.mc_tsm and data.mc_tsm > 0 then
+    if data.mc_tsm and data.mc_tsm > 0 and not data.bound then
         f.valueIcon:SetTexture(Sorted.GetValueIcon(data.mc_tsm * data.combinedCount))
         f.valueString:SetText(Sorted.FormatValueStringNoIcon(data.mc_tsm * data.combinedCount))
 
@@ -108,7 +108,8 @@ end
 
 local PreSort = function(itemData)
     if itemData and Sorted.IsPlayingCharacterSelected() and not itemData.isGuild then
-        if itemData.link then
+        -- Soulbound (and warbound) items can't be auctioned: leave them blank
+        if itemData.link and not itemData.bound then
             local PriceSource = Addon.db.profile.TSM.priceSource
             itemData.mc_tsm = nil
             if TSM.IsTSMLoaded() and TSM_API.GetCustomPriceValue then

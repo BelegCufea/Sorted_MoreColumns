@@ -25,7 +25,8 @@ private.OnUpdate = function(data)
     end
     data.mc_tsmProfit = nil
     data.mc_tsmProfitRatio = nil
-    if not data.link or not TSM_API or not TSM_API.GetCustomPriceValue then
+    -- Soulbound (and warbound) items can't be auctioned: leave them blank
+    if not data.link or data.bound or not TSM_API or not TSM_API.GetCustomPriceValue then
         return
     end
 
