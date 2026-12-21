@@ -1,4 +1,4 @@
-# Unreleased
+# v1.3.0 (21.12.2026)
 
 ## Misc
 - Licensed under GPLv3 (`LICENCE`); the Ace3 licence ships in `Libs/Ace3-LICENSE.txt`
