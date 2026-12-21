@@ -23,3 +23,12 @@ Locate the 'Sorted - More Columns Plugin' section within the Options -> Addon se
 ## Issues
 
 If you encounter any problems, please [open an issue on Github](https://github.com/BelegCufea/Sorted_MoreColumns/issues).
+
+## Licence
+
+Licensed under the [GNU General Public License v3.0](LICENCE).
+
+Not covered by this licence:
+* The embedded [Ace3](https://github.com/WoWUIDev/Ace3) libraries in `Libs/`, under their own BSD-style licence ([Libs/Ace3-LICENSE.txt](Libs/Ace3-LICENSE.txt))
+* `Textures/EquipmentManager.tga`, World of Warcraft artwork owned by Blizzard Entertainment
+* The value column layout in `Plugins/TSM.lua` follows the vendor price column of [Sorted](https://www.curseforge.com/wow/addons/sorted) by Daft Vader
