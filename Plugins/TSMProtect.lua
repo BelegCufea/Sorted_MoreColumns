@@ -9,6 +9,9 @@ if not Sorted.AddSellProtection or not _G.TSM_API then
     return
 end
 
+-- Tells Config.lua to show the least profit
+Addon.TSMProtect = {}
+
 local TSMVendor = Addon.TSMVendor
 local TSMProfit = Addon.TSMProfit
 

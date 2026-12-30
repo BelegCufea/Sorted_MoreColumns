@@ -106,6 +106,8 @@ local options = {
 		TSMProtectMinProfit = {
 			type = "range",
 			order = 29,
+			-- Only when Sorted has the option (see Plugins/TSMProtect.lua)
+			hidden = function() return not Addon.TSMProtect end,
 			name = "Prevent Selling Auction Items: least profit (silver)",
 			desc = "Sorted asks before selling an item to a vendor only when the stack would earn at least this much more on the auction house, after the AH cut. Turn the question on in Sorted's settings, under Sell Protection.",
 			width = "full",

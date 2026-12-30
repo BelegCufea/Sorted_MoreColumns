@@ -1,7 +1,7 @@
 # Unreleased
 
 ## New
-- Prevent Selling Auction Items: Sorted asks before selling an item to a vendor that is worth more on the auction house. Pick the Auction vs Vendor colors it asks for in Sorted's settings, under Sell Protection (off by default), and the least profit in this addon's options (default 1 silver). Needs TradeSkillMaster and a version of Sorted that supports sell protection from plugins
+- Prevent Selling Auction Items: Sorted asks before selling an item to a vendor that is worth more on the auction house. Pick the Auction vs Vendor colors it asks for in Sorted's settings, under Sell Protection (off by default), and the least profit in this addon's options (default 1 silver). Needs TradeSkillMaster. The public version of Sorted doesn't support this yet: with it, the option isn't shown and items sell as usual
 
 # v1.3.0 (21.12.2026)
 
