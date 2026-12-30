@@ -30,9 +30,15 @@ local choices = {
     { value = BLUE, name = blue .. ", " .. yellow .. ", " .. green },
 }
 
-local tooltip = "Prevent Selling Auction Items:\n|cffffffffAsks before selling items worth more on the auction house,\n"
-    .. "by their Auction vs Vendor color.\n\n|cffffee00The color thresholds and the least profit to ask for\n"
-    .. "are in the options of Sorted - More Columns."
+-- Built each time it is shown, to name the current least profit
+local tooltip = function()
+    local minProfit = Addon.db.profile.TSMProtect.minProfit
+    return "Prevent Selling Auction Items:\n|cffffffffAsks before selling items worth more on the auction house,\n"
+        .. "by their Auction vs Vendor color.\n\n"
+        .. (minProfit > 0 and string.format("Only asks when the stack earns at least\n%g silver more there.\n\n", minProfit / 100) or "")
+        .. "|cffffee00The color thresholds and the least profit to ask for\n"
+        .. "are in the options of Sorted - More Columns."
+end
 
 Sorted:AddSellProtection("protectAuction", "Prevent Selling Auction Items", tooltip, function(data, value)
     -- The columns may be hidden or filled before the prices or settings changed

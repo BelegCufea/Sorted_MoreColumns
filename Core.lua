@@ -7,7 +7,7 @@ local AddonDB_Defaults = {
     TSM = { priceSource = "DBMarket", },
     TSMVendor = { blueMax = 1.5, yellowMax = 2.5, },
     TSMProfit = { cut = 5, ahxColors = true, },
-    TSMProtect = { minProfit = 1000, }, -- copper (10 silver)
+    TSMProtect = { minProfit = 100, }, -- copper (1 silver)
     UpgradeLevel = { numChars = 1, }
   },
 }

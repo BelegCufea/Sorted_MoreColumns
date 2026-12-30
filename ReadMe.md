@@ -19,7 +19,7 @@ Locate the 'Sorted - More Columns Plugin' section within the Options -> Addon se
 * Choose price source for TSM
 * Set the Auction vs Vendor blue and yellow thresholds (defaults 1.5 and 2.5)
 * Set the AH cut used by Auction Profit (default 5%) and whether it uses the Auction vs Vendor colors (default on)
-* Set the least profit for Prevent Selling Auction Items (default 10 silver); the option itself is in Sorted's settings, under Sell Protection
+* Set the least profit for Prevent Selling Auction Items (default 1 silver); the option itself is in Sorted's settings, under Sell Protection
 * Toggle icon/text for Equipment Sets
 
 ## Issues
