@@ -11,6 +11,7 @@ Add more columns to [Sorted.](https://www.curseforge.com/wow/addons/sorted) addo
 * Auction vs Vendor - TSM price as a multiple of the vendor price (e.g. 3.8, capped at >99): red = vendor it, blue = barely above vendor, yellow = marginal, green = auction it, "AH" = no vendor value
 * Auction Profit - how much more you get for the stack on the AH than from a vendor: (TSM price - AH cut - vendor price) x stack size; red (negative) = vendor it; a profit is colored like Auction vs Vendor by default, or plain green
 * Upgrade level - shows upgrade level of equipment
+* Prevent Selling Auction Items - asks before selling an item to a vendor that is worth more on the AH, for the Auction vs Vendor colors you pick (needs TradeSkillMaster and a version of Sorted that supports sell protection from plugins)
 
 ## Configuration
 
@@ -18,6 +19,7 @@ Locate the 'Sorted - More Columns Plugin' section within the Options -> Addon se
 * Choose price source for TSM
 * Set the Auction vs Vendor blue and yellow thresholds (defaults 1.5 and 2.5)
 * Set the AH cut used by Auction Profit (default 5%) and whether it uses the Auction vs Vendor colors (default on)
+* Set the least profit for Prevent Selling Auction Items (default 10 silver); the option itself is in Sorted's settings, under Sell Protection
 * Toggle icon/text for Equipment Sets
 
 ## Issues

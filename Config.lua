@@ -103,6 +103,23 @@ local options = {
 				Addon.RefreshColumns(Addon.TSMProfit.columnKey)
 			end,
 		},
+		TSMProtectMinProfit = {
+			type = "range",
+			order = 29,
+			name = "Prevent Selling Auction Items: least profit (silver)",
+			desc = "Sorted asks before selling an item to a vendor only when the stack would earn at least this much more on the auction house, after the AH cut. Turn the question on in Sorted's settings, under Sell Protection.",
+			width = "full",
+			min = 0,
+			max = 100000,
+			softMax = 500,
+			step = 1,
+			get = function(info)
+				return Addon.db.profile.TSMProtect.minProfit / 100
+			end,
+			set = function(info, value)
+				Addon.db.profile.TSMProtect.minProfit = value * 100
+			end,
+		},
 		UpgradeLevelNumChars = {
 			type = "range",
 			order = 30,

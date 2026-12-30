@@ -129,4 +129,8 @@ Addon.TSMVendor = {
     columnKey = Sorted_Column,
     -- ratio = TSM price / vendor price (math.huge when the item has no vendor value)
     GetColor = private.GetColor,
+    Format = private.Format,
+    COLOR_LOW = COLOR_LOW,
+    COLOR_MARGINAL = COLOR_MARGINAL,
+    COLOR_AUCTION = COLOR_AUCTION,
 }

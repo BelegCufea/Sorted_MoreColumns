@@ -25,6 +25,7 @@ private.OnUpdate = function(data)
     end
     data.mc_tsmProfit = nil
     data.mc_tsmProfitRatio = nil
+    data.mc_tsmProfitStack = nil
     -- Soulbound (and warbound) items can't be auctioned: leave them blank
     if not data.link or data.bound or not TSM_API or not TSM_API.GetCustomPriceValue then
         return
@@ -43,7 +44,10 @@ private.OnUpdate = function(data)
     vendorPrice = vendorPrice or 0
     local cut = Addon.db.profile.TSMProfit.cut / 100
     local count = data.combinedCount or data.count or 1
-    data.mc_tsmProfit = math.floor((tsmPrice * (1 - cut) - vendorPrice) * count)
+    local unitProfit = tsmPrice * (1 - cut) - vendorPrice
+    data.mc_tsmProfit = math.floor(unitProfit * count)
+    -- This one stack only, for TSMProtect: a vendor buys one stack at a time, even with stacks combined
+    data.mc_tsmProfitStack = math.floor(unitProfit * (data.count or 1))
     data.mc_tsmProfitRatio = vendorPrice > 0 and tsmPrice / vendorPrice or math.huge
 end
 
@@ -113,4 +117,8 @@ Sorted:AddItemColumn(Sorted_Column, Sorted_Name, 64, CreateElement, UpdateElemen
 Sorted:AddSortMethod(Sorted_Column, Sorted_Sort, Sort, false)
 Sorted:AddDataToItem(Sorted_Column, PreSort)
 
-Addon.TSMProfit = { columnKey = Sorted_Column }
+Addon.TSMProfit = {
+    columnKey = Sorted_Column,
+    -- Fills data.mc_tsmProfit, mc_tsmProfitRatio and mc_tsmProfitStack (nil without an auction price)
+    Update = private.OnUpdate,
+}

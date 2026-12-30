@@ -23,4 +23,5 @@ Plugins\Total.lua
 Plugins\TSM.lua
 Plugins\TSMVendor.lua
 Plugins\TSMProfit.lua
+Plugins\TSMProtect.lua
 Plugins\Upgrade.lua
